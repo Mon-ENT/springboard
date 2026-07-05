@@ -1,0 +1,29 @@
+{
+  "name": "fr.wseduc~fake-sso",
+  "config": {
+    "main": "fr.wseduc.sso.FakeSSO",
+    "probes": [
+      "org.entcore.common.http.health.Neo4jProbe",
+      "org.entcore.common.http.health.MongoProbe",
+      "org.entcore.common.http.health.PostgresProbe",
+      "org.entcore.common.http.health.RedisProbe"
+    ],
+    "path-prefix": "sso",
+    "port": 8041,
+    "csrf-token": true,
+    "sql": true,
+    "mongodb": true,
+    "host": "https://{{ host }}",
+    "ssl": true,
+    "app-type": "SYSTEM",
+    "auto-redeploy": false,
+    "userbook-host": "https://{{ host }}",
+    "mode": "prod",
+    "sso-controllers": [
+      {
+        "class": "fr.wseduc.sso.controllers.Pronote",
+        "config": {}
+      }
+    ]
+  }
+}

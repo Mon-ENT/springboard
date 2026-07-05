@@ -1,0 +1,91 @@
+x-deploy: &deploy
+  replicas: 3
+  placement:
+    preferences:
+      - spread: node.id
+
+x-vertx: &vertx
+  volumes:
+    - ./conf/entcore.json:/srv/springboard/conf/vertx.conf:ro
+    - ./conf/zookeeper.json:/srv/springboard/conf/zookeeper.json:ro
+
+services:
+  elasticsearch:
+    image: elasticsearch:9.4.0
+    deploy: *deploy
+    environment:
+      cluster.name: entcore
+      cluster.initial_master_nodes: elasticsearch-1,elasticsearch-2,elasticsearch-3
+      discovery.seed_hosts: tasks.elasticsearch
+      node.name: elasticsearch-{{.Task.Slot}}
+      xpack.security.enabled: "false"
+    mem_limit: 1073741824
+    volumes:
+      - elasticsearch-{{.Task.Slot}}:/usr/share/elasticsearch/data
+
+  mongo: # TODO
+
+  neo4j:
+    image: neo4j:3.4.18-enterprise
+    deploy: *deploy
+    environment:
+      NEO4J_ACCEPT_LICENSE_AGREEMENT: yes
+      NEO4J_AUTH: none
+      NEO4J_cypher_default__language__version: "2.3"
+      NEO4J_dbms_mode: HA
+      NEO4J_dbms_auto__index_nodes_enabled: "true"
+      NEO4J_dbms_auto__index_nodes_keys: externalId,firstName,lastName,displayName,displayNameSearchField
+      NEO4J_dbms_connector_http_listen__address: 0.0.0.0:7474
+      NEO4J_dbms_shell_enabled: "true"
+      NEO4J_dbms_shell_host: 127.0.0.1
+      NEO4J_ha_initial__hosts: neo4j-1:5001,neo4j-2:5001,neo4j-3:5001
+      NEO4J_ha_server__id: "{{.Task.Slot}}"
+    volumes:
+      - neo4j-{{.Task.Slot}}:/data
+
+  #postgres: # TODO
+
+  redis: # TODO
+    image: redis:8.6.3
+    deploy:
+      mode: global
+
+  traefik:
+    image: traefik:3.7.0
+    command:
+      - --providers.zookeeper=true
+      - --providers.zookeeper.endpoint=tasks.zookeeper:2181
+      - --providers.zookeeper.rootpath=entcore/traefik
+      - --entrypoints.web.address=:80
+    deploy:
+      mode: global
+    ports:
+      - target: 80
+        published: 80
+        protocol: tcp
+        mode: host
+    
+  vertx-base:
+    image: scratch
+    deploy:
+      mode: global
+    volumes:
+      - ./conf/entcore.json:/srv/springboard/conf/vertx.conf:ro
+      - ./conf/zookeeper.json:/srv/springboard/conf/zookeeper.json:ro
+  
+  zookeeper:
+    image: zookeeper:3.9.5
+    deploy: *deploy
+    hostname: zookeeper-{{.Task.Slot}}
+    environment:
+      ZOO_SERVERS: server.1=zookeeper-1:2888:3888;2181 server.2=zookeeper-2:2888:3888;2181 server.3=zookeeper-3:2888:3888;2181
+      ZOO_MY_ID: "{{.Task.Slot}}"
+
+volumes:
+  elasticsearch-1:
+  elasticsearch-2:
+  elasticsearch-3:
+  mongo:
+  neo4j-1:
+  neo4j-2:
+  neo4j-3:

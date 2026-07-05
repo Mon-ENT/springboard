@@ -1,0 +1,55 @@
+{
+  "name": "fr.openent~exercizer",
+  "config": {
+    "main": "fr.openent.exercizer.Exercizer",
+    "probes": [
+      "org.entcore.common.http.health.Neo4jProbe",
+      "org.entcore.common.http.health.MongoProbe",
+      "org.entcore.common.http.health.PostgresProbe"
+    ],
+    "port": 8105,
+    "csrf-token": true,
+    "app-name": "Exercices et évaluations",
+    "app-address": "/exercizer",
+    "app-icon": "exercizer-large",
+    "sql": true,
+    "app-type" : "END_USER",
+    "mongodb": true,
+    "host": "https://{{ host }}",
+    "ssl": true,
+    "auto-redeploy": false,
+    "userbook-host": "https://{{ host }}",
+    "integration-mode": "HTTP",
+    "app-registry.port": 8012,
+    "mode": "prod",
+    "doc-to-exercizer": {
+      {% if docToExercizerEnabled is defined and docToExercizerEnabled %}
+      	"docToExercizerHost": "{{ docToExercizerHost | default('https://doc2exo.ode.tools/v0.5/') }}",
+      	"docToExercizerUsername": "{{ platform_name }}",
+      	"docToExercizerPassword": "{{ credentials_doc_to_exercizer }}"
+      {% endif %}
+    },
+    "scheduledNotificationCron": "0 0 4 * * ? 2099",
+    "fileAnalyzer": {
+      "enabled": true,
+      "messaging": {
+        "type": "redis",
+        "stream": "xss-analyzer",
+        "tags": ["xss-analyzer", "exercizer"],
+        "consumer-block-ms": 0,
+        "consumer-name": "xss-analyzer-exercizer-app",
+        "consumer-group": "xss-analyzer-exercizer-group",
+        "metrics": {
+          "enabled": true
+        }
+      },
+      "mime-types": [".*image/svg.*"],
+      "max-size": 20000000
+    },
+    "entcore.port": 8009,
+    "publicConf": {
+      "libraryHost": "https://library.edifice.io",
+      "disable-timezone-check": false
+    }
+  }
+}

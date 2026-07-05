@@ -1,0 +1,50 @@
+{
+  "name": "org.entcore~app-registry",
+  "waitDeploy": true,
+  "config": {
+    "main": "org.entcore.registry.AppRegistry",
+    "auto-redeploy": false,
+    "app-type": "SYSTEM",
+    "csrf-token": true,
+    "mode": "prod",
+    "ssl": true,
+    "probes": [
+      "org.entcore.common.http.health.Neo4jProbe",
+      "org.entcore.common.http.health.MongoProbe",
+      "org.entcore.common.http.health.RedisProbe"
+    ],
+    "widget-external-cache": [
+       {
+         "id": "briefme",
+         "widget-name": "briefme-widget",
+         "url": "https://www.brief.me/api/gar/latest_issues/?format=json",
+         "ttl": 43200
+       },
+       {
+         "id": "briefeco",
+         "widget-name": "briefme-widget",
+         "url": "https://www.brief.eco/api/gar/latest_issues/?format=json",
+         "ttl": 43200
+       },
+       {
+         "id": "briefscience",
+         "widget-name": "briefme-widget",
+         "url": "https://www.brief.science/api/gar/latest_issues/?format=json",
+         "ttl": 43200
+       }
+    ],
+    "port": 8012,
+    "app-address": "/appregistry",
+    "fileAnalyzer": {
+      "enabled": true,
+      "messaging": {
+        "type": "redis",
+        "stream": "xss-analyzer",
+        "tags": ["xss-analyzer", "app-registry"],
+        "metrics": {
+          "enabled": true
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "net.atos~wiki",
+  "config": {
+    "main": "net.atos.entng.wiki.Wiki",
+    "probes": [
+      "org.entcore.common.http.health.Neo4jProbe",
+      "org.entcore.common.http.health.MongoProbe",
+      "org.entcore.common.http.health.RedisProbe"
+    ],
+    "port": 8030,
+    "csrf-token": true,
+    "app-name": "Wiki",
+    "app-address": "/wiki",
+    "app-icon": "wiki-large",
+    "platform-name": "{{ platform_name }}",
+    "app-type" : "END_USER",
+    "host": "https://{{ host }}",
+    "ssl": true,
+    "auto-redeploy": false,
+    "userbook-host": "https://{{ host }}",
+    "integration-mode": "HTTP",
+    "mode": "prod",
+    "pagination-limit": 5,
+    "searching-event": true
+  }
+}

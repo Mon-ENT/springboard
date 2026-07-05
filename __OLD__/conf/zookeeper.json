@@ -1,0 +1,12 @@
+{
+    "zookeeperHosts": "zookeeper-01,zookeeper-02,zookeeper-03",
+    "sessionTimeout": 20000,
+    "connectTimeout": 3000,
+    "rootPath": "entcore",
+    "retry": {
+        "policy": "exponential_backoff",
+        "initialSleepTime": 100,
+        "intervalTimes": 10000,
+        "maxTimes": 5
+    }
+}

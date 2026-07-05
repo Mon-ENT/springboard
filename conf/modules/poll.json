@@ -1,0 +1,25 @@
+{
+  "name": "net.atos~poll",
+  "config": {
+    "main": "net.atos.entng.poll.Poll",
+    "probes": [
+      "org.entcore.common.http.health.Neo4jProbe",
+      "org.entcore.common.http.health.MongoProbe",
+      "org.entcore.common.http.health.RedisProbe"
+    ],
+    "port": 8070,
+    "csrf-token": true,
+    "app-name": "Poll",
+    "app-address": "/poll",
+    "app-icon": "poll-large",
+    "app-type": "END_USER",
+    "auto-redeploy": false,
+    "host": "https://{{ host }}",
+    "ssl": true,
+    "userbook-host": "https://{{ host }}",
+    "integration-mode": "HTTP",
+    "app-registry.port": 8012,
+    "mode": "prod",
+    "entcore.port": 8009
+  }
+}

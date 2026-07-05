@@ -1,0 +1,29 @@
+{
+  "name": "com.opendigitaleducation~website",
+  "config": {
+    "main" : "com.opendigitaleducation.website.Website",
+    "probes": [
+      "org.entcore.common.http.health.Neo4jProbe",
+      "org.entcore.common.http.health.MongoProbe"
+    ],
+    "port" : 8059,
+    "csrf-token": true,
+    "app-name" : "website",
+    "app-address" : "/website",
+    "app-icon" : "website-large",
+    "host": "http://{{ host }}",
+    "ssl" : false,
+    "auto-redeploy": false,
+    "userbook-host": "http://{{ host }}",
+    "mode" : "dev",
+    "projects" : {{ websiteProjects|default('[]') }},
+    {% if websiteWordpressFarm is defined %}
+      "wp-farm": {{ websiteWordpressFarm }},
+    {% endif %}
+    {% if inventory_hostname_short is defined and inventory_hostname_short == 'jobs' %}
+      "adml-share-cron": "{{ websiteCron|default('0 */15 7-23 * * ? *') }}"
+    {% else %}
+      "adml-share-cron": "0 */15 7-23 * * ? 2099"
+    {% endif %} 
+  }
+}

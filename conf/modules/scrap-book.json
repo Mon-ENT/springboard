@@ -1,0 +1,27 @@
+{
+  "name": "fr.wseduc~scrap-book",
+  "config": {
+    "main": "fr.wseduc.scrapbook.ScrapBook",
+    "probes": [
+      "org.entcore.common.http.health.Neo4jProbe",
+      "org.entcore.common.http.health.MongoProbe",
+      "org.entcore.common.http.health.RedisProbe"
+    ],
+    "port": 8220,
+    "csrf-token": true,
+    "app-name": "Cahier Multimédia",
+    "app-address": "/scrapbook",
+    "app-icon": "scrap-book-large",
+    "app-displayName": "scrapbook",
+    "lock-delay": 600000,
+    "app-type": "END_USER",
+    "host": "https://{{ host }}",
+    "ssl": true,
+    "export-path": "/tmp",
+    "integration-mode": "HTTP",
+    "app-registry.port": 8012,
+    "auto-redeploy": false,
+    "mode": "prod",
+    "entcore.port": 8009
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "net.atos~community",
+  "config": {
+    "main": "net.atos.entng.community.Community",
+    "probes": [
+      "org.entcore.common.http.health.Neo4jProbe",
+      "org.entcore.common.http.health.MongoProbe",
+      "org.entcore.common.http.health.RedisProbe"
+    ],
+    "port": 8078,
+    "csrf-token": true,
+    "mongodb": true,
+    "app-name": "Community",
+    "app-address": "/community",
+    "app-icon": "community-large",
+    "app-type" : "END_USER",
+    "host": "https://{{ host }}",
+    "ssl": true,
+    "auto-redeploy": false,
+    "userbook-host": "https://{{ host }}",
+    "mode": "prod"
+  }
+}

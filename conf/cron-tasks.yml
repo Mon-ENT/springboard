@@ -1,0 +1,56 @@
+- url: http://vertx-infra:8001/infra/api/internal/clean/hard-bounces
+  schedule: "0 1 * * *"
+
+- url: http://vertx-auth:8009/auth/api/internal/check/new-device-warning
+  schedule: "*/2 * * * *"
+
+- url: http://vertx-conversation:8019/conversation/api/internal/purge/orphans
+  schedule: "45 4 * * *"
+
+- url: http://vertx-directory:8003/directory/api/internal/delete-users
+  schedule: ""
+
+- url: http://vertx-directory:8003/directory/api/internal/pre-delete-users
+  schedule: ""
+
+- url: http://vertx-directory:8003/directory/api/internal/trigger-import
+  schedule: ""
+
+- url: http://vertx-directory:8003/directory/api/internal/trigger-csv-import
+  schedule: ""
+
+- url: http://vertx-directory:8003/directory/api/internal/reinit-login
+  schedule: ""
+
+- url: http://vertx-directory:8003/directory/api/internal/erase-timetable-reports
+  schedule: ""
+
+- url: http://vertx-timeline:8016/timeline/api/internal/daily-mailing
+  schedule: "30 4 * * *"
+
+- url: http://vertx-timeline:8016/timeline/api/internal/weekly-mailing
+  schedule: "30 7 * * 1"
+
+- url: http://vertx-timeline:8016/timeline/api/internal/purge/messages
+  schedule: ""
+
+- url: http://vertx-archive:8004/archive/api/internal/purge
+  schedule: ""
+
+- url: http://vertx-archive:8004/archive/api/internal/reprise/export
+  schedule: ""
+
+- url: http://vertx-archive:8004/archive/api/internal/reprise/import
+  schedule: ""
+
+- url: http://vertx-share-big-files:8052/sharebigfiles/api/internal/delete-old-file
+  schedule: "0 23 * * *"
+
+- url: http://vertx-exercizer:8105/exercizer/api/internal/scheduled-notifications
+  schedule: "0 4 * * *"
+
+- url: http://vertx-presences:8062/presences/api/internal/create-daily-registers
+  schedule: "15 * * * *"
+
+- url: http://vertx-presences:8062/presences/api/internal/update-event-regularization
+  schedule: "0 7,10,13,16,19 * * *"

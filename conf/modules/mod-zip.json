@@ -1,0 +1,8 @@
+{
+  "name": "fr.wseduc~mod-zip",
+  "waitDeploy": true,
+  "worker": true,
+  "config": {
+    "address": "entcore.zipper"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "net.atos~rss",
+  "config": {
+    "main": "net.atos.entng.rss.Rss",
+    "probes": [
+      "org.entcore.common.http.health.Neo4jProbe",
+      "org.entcore.common.http.health.MongoProbe",
+      "org.entcore.common.http.health.RedisProbe"
+    ],
+    "port": 8028,
+    "app-name": "Rss",
+    "csrf-token": true,
+    "app-address": "/rss",
+    "app-icon": "rss-large",
+    "app-type" : "WIDGET",
+    "host": "https://{{ host }}",
+    "ssl": true,
+    "auto-redeploy": false,
+    "userbook-host": "https://{{ host }}",
+    "integration-mode": "HTTP",
+    "app-registry.port": 8012,
+    "mode": "prod",
+    "entcore.port": 8009
+  }
+}

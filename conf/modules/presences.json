@@ -1,0 +1,33 @@
+{
+  "name": "fr.openent~presences",
+  "config": {
+    "main": "fr.openent.presences.Presences",
+    "port": 8062,
+    "app-name": "Presences",
+    "app-address": "/presences",
+    "app-icon": "absences",
+    "host": "https://{{ host }}",
+    "ssl": true,
+    "auto-redeploy": false,
+    "userbook-host": "https://{{ host }}",
+    "integration-mode": "HTTP",
+    "app-registry.port": 8012,
+    "mode": "prod",
+    "probes": [
+      "org.entcore.common.http.health.Neo4jProbe",
+      "org.entcore.common.http.health.MongoProbe",
+      "org.entcore.common.http.health.RedisProbe",
+      "org.entcore.common.http.health.PostgresProbe"
+    ],
+    "entcore.port": 8009,
+    "sql": true,
+    "db-schema": "presences",
+    "cron-check-regularization": {
+      "enabled": false,
+      "cron": "0 0 7,10,13,16,19 ? * * 2099"
+    },
+    "registers-cron": "0 15 * * * ? 2099",
+    "mails-list-export": [],
+    "mails-list-cron": []
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "private": true,
+  "name": "@mon-ent/springboard",
+  "version": "1.0.0",
+  "description": "Lancez votre ENT en moins de 5 minutes !",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.12.4"
+}

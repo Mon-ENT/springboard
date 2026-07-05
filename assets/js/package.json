@@ -1,0 +1,13 @@
+{
+  "private": true,
+  "name": "js",
+  "license": "GPL-3.0",
+  "packageManager": "pnpm@10.12.4",
+  "dependencies": {
+    "ode-ngjs-front": "^1.4.27",
+    "ode-ts-client": "^1.2.5",
+    "edifice-ts-client": "^1.7.4",
+    "entcore": "^4.8.17",
+    "ode-explorer": "^2.5.9"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "fr.openent~scratch-connector",
+  "config": {
+    "main": "fr.openent.scratch.Scratch",
+    "probes": [
+      "org.entcore.common.http.health.Neo4jProbe",
+      "org.entcore.common.http.health.MongoProbe",
+      "org.entcore.common.http.health.PostgresProbe"
+    ],
+    "port": 8072,
+    "app-name": "Scratch",
+    "app-address": "/scratch",
+    "app-icon": "Scratch-connector-large",
+    "host": "https://{{ host }}",
+    "ssl": true,
+    "auto-redeploy": false,
+    "userbook-host": "https://{{ host }}",
+    "integration-mode": "HTTP",
+    "app-registry.port": 8012,
+    "mode": "prod",
+    "entcore.port" : 8009,
+    "sql": true,
+    "db-schema": "scratch",
+    "scratch-url": "",
+    {% if ha is defined and ha and inventory_hostname_short is defined and inventory_hostname_short != 'jobs' %}
+        "scratch-cron": "0 0/10 * ? * * 2099"
+    {% else %}
+        "scratch-cron": "{{ scratchCron | default('0 0/10 * ? * * *') }}"
+    {% endif %}
+  }
+}

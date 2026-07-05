@@ -1,0 +1,13 @@
+{
+  "name": "org.entcore~session",
+  "worker": true,
+  "waitDeploy": true,
+  "config": {
+    "slo": true,
+    "slo-oidc-backchannel-logout": false,
+    "inactivity": true,
+    "session-store-class": "org.entcore.session.RedisSessionStore",
+    "prolonged_session_timeout": 1800000,
+    "session_timeout": 1800000
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "fr.wseduc~homeworks",
+  "config": {
+    "main": "fr.wseduc.homeworks.Homeworks",
+    "probes": [
+      "org.entcore.common.http.health.Neo4jProbe",
+      "org.entcore.common.http.health.MongoProbe",
+      "org.entcore.common.http.health.RedisProbe"
+    ],
+    "port": 8224,
+    "csrf-token": true,
+    "app-name": "Cahier de texte",
+    "app-address": "/homeworks",
+    "app-icon": "cahier-de-texte-large",
+    "app-displayName": "homeworks",
+    "app-type": "END_USER",
+    "host": "https://{{ host }}",
+    "ssl": true,
+    "integration-mode": "HTTP",
+    "app-registry.port": 8012,
+    "auto-redeploy": false,
+    "mode": "prod",
+    "entcore.port": 8009
+  }
+}

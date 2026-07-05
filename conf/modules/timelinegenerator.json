@@ -1,0 +1,24 @@
+{
+  "name": "net.atos~timelinegenerator",
+  "config": {
+    "main": "net.atos.entng.timelinegenerator.TimelineGenerator",
+    "probes": [
+      "org.entcore.common.http.health.Neo4jProbe",
+      "org.entcore.common.http.health.MongoProbe",
+      "org.entcore.common.http.health.RedisProbe"
+    ],
+    "port": 8099,
+    "csrf-token": true,
+    "app-name": "TimelineGenerator",
+    "app-address": "/timelinegenerator",
+    "app-icon": "timelinegenerator-large",
+    "app-type": "END_USER",
+    "host": "https://{{ host }}",
+    "ssl": true,
+    "userbook-host": "https://{{ host }}",
+    "integration-mode": "HTTP",
+    "app-registry.port": 8012,
+    "mode": "prod",
+    "entcore.port": 8009
+  }
+}

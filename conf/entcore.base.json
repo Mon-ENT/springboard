@@ -1,0 +1,104 @@
+{
+  "assets-path": "/srv/vertx/entcore",
+  "metricsOptions": {
+    "parking-enabled": false,
+    "parking-error-codes": [502, 504],
+    "parking-path": "/srv/vertx/entcore/tmp/pdf/",
+    "enabled": true,
+    "prometheusOptions": {
+      "enabled": true,
+      "startEmbeddedServer": true,
+      "embeddedServerOptions": {
+        "port": 9090,
+        "embeddedServerEndpoint": "/metrics/vertx"
+      }
+    }
+  },
+  "workerPoolSize": 400,
+  "sharedConf": {
+    "sameSiteValue": "{{ cookieSameSiteValue }}",
+    "encoding-available": ["Cp858", "Cp1250", "ISO-8859-1"],
+    "mfaConfig": "{{ mfaConfig }}",
+    "node-pdf-generator": {
+      "pdf-connector-id": "exportpdf",
+      "auth": "",
+      "url": "http://pdf:3000"
+    },
+    "key": "{{ signKey }}",
+    "cluster": true,
+    "skins": "{{ skins }}",
+    "skin-levels": "{{ skinLevels }}",
+    "file-system": {
+      "path": "/srv/storage/",
+      "flat": false
+    },
+    "sharedConf": {},
+    "emailConfig": {
+      "email": "{{ senderEmail }}",
+      "host": "{{ host }}",
+      "type": "SMTP",
+      "hostname": "",
+      "port": 25,
+      "ssl": false,
+      "tls": false,
+      "username": "",
+      "password": ""
+    },
+    "eventConfig": {
+      "user-blacklist": []
+    },
+    "emailValidationConfig": {
+      "active": false,
+      "ttlInSeconds": 600,
+      "retryNumber": 5,
+      "waitInSeconds": 10
+    },
+    "content-transformer": {
+      "url": "{{ contentTransformerUrl }}",
+      "auth": "{{ contentTransformerToken }}",
+      "content-transformer-metrics": {
+        "enabled": true,
+        "sla": "{{ contentTransformerMetricsSla }}"
+      }
+    },
+    "redisConfig": {
+      "host": "redis",
+      "port": 6379,
+      "maxPoolWaiting": 2024,
+      "maxWaitingHandlers": 2024
+    },
+    "explorerConfig": {
+      "enabled": true,
+      "postgres": false,
+      "redis": true
+    },
+    "mongoConfig": {
+      "hosts": [{
+        "host": "mongo",
+        "port": 27017
+      }],
+      "db_name": "{{ dbName }}",
+      "use_mongo_types": true
+    },
+    "postgresConfig": {
+      "host": "postgres",
+      "database": "ong",
+      "port": 5432,
+      "user": "web-education",
+      "password": "We_1234",
+      "pool-size": 50
+    },
+    "neo4jConfig": {
+      "server-uris": ["http://neo4j:7474/db/data/"],
+      "slave-readonly": true,
+      "legacy-indexes": [
+        {
+          "for": "node",
+          "name": "node_auto_index",
+          "type": "fulltext"
+        }
+      ]
+    }
+  },
+  "services": []
+}

@@ -1,0 +1,32 @@
+{
+  "name": "org.entcore~admin",
+  "config": {
+    "main": "org.entcore.admin.Admin",
+    "port": 8089,
+    "csrf-token": false,
+    "ssl": true,
+    "mode": "prod",
+    "auto-redeploy": false,
+    "app-type": "END_USER",
+    "host": "https://{{ host }}",
+    "probes": [
+      "org.entcore.common.http.health.Neo4jProbe",
+      "org.entcore.common.http.health.MongoProbe",
+      "org.entcore.common.http.health.RedisProbe"
+    ],
+    "mass-messaging-enabled": false,
+    "app-name": "Admin",
+    "app-address": "/admin",
+    "app-icon": "admin-large",
+    "services": {
+      "zimbra": false,
+      "edt": true,
+      "calendar": false,
+      "subjects": true
+    },
+    "hide-adminv1-link": false,
+    "allow-adml-structure-name-change": true,
+    "enable-manual-group-autolink": false,
+    "enable-flashmsg-user-position-field": false
+  }
+}

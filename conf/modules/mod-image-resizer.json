@@ -1,0 +1,11 @@
+{
+  "name": "fr.wseduc~mod-image-resizer",
+  "waitDeploy": true,
+  "worker": true,
+  "multi-threaded": false,
+  "config": {
+    "address": "wse.image.resizer",
+    "fs-flat": false,
+    "instances": 20
+  }
+}

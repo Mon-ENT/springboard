@@ -1,0 +1,27 @@
+{
+  "name": "fr.openent~jupyter-connector",
+  "config": {
+    "main": "fr.openent.jupyter.Jupyter",
+    "probes": [
+      "org.entcore.common.http.health.Neo4jProbe",
+      "org.entcore.common.http.health.MongoProbe",
+      "org.entcore.common.http.health.RedisProbe"
+    ],
+    "port": 8069,
+    "app-name": "Jupyter",
+    "app-address": "/jupyter",
+    "app-icon": "Jupyter-connector-large",
+    "host": "https://{{ host }}",
+    "ssl": true,
+    "auto-redeploy": false,
+    "userbook-host": "https://{{ host }}",
+    "integration-mode": "HTTP",
+    "app-registry.port": 8012,
+    "mode": "prod",
+    "entcore.port": 8009,
+    "file-extensions": {
+      "notebook": ".ipynb",
+      "text": [".txt", ".text"]
+    }
+  }
+}

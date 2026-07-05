@@ -1,0 +1,104 @@
+services:
+  elasticsearch:
+    image: elasticsearch:9.4.0
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9200/_cluster/health"]
+    mem_limit: 1G
+    volumes:
+      - elasticsearch:/usr/share/elasticsearch/data
+
+  mongo:
+    image: mongo:8.3.1
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+    volumes:
+      - mongo:/data/db
+
+  nats:
+    image: nats:2.14.3-alpine
+    command:
+      - --js
+      - --sd=/data
+      - --http_port=8222
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:8222/healthz"]
+
+  neo4j:
+    image: neo4j:3.4.18-enterprise
+    environment:
+      NEO4J_ACCEPT_LICENSE_AGREEMENT: yes
+      NEO4J_AUTH: none
+      NEO4J_cypher_default__language__version: "2.3"
+      NEO4J_dbms_auto__index_nodes_enabled: "true"
+      NEO4J_dbms_auto__index_nodes_keys: externalId,firstName,lastName,displayName,displayNameSearchField
+      NEO4J_dbms_connector_http_listen__address: 0.0.0.0:7474
+      NEO4J_dbms_shell_enabled: "true"
+      NEO4J_dbms_shell_host: 127.0.0.1
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:7474"]
+    volumes:
+      - neo4j:/data
+
+  pdf:
+    image: opendigitaleducation/node-pdf-generator:1.1.7
+    #healthcheck:
+      #test: ["CMD", "wget", "--spider", "-q", "http://localhost:3000"]
+
+  postgres:
+    image: postgres:18.3
+    environment:
+      POSTGRES_PASSWORD: We_1234
+      POSTGRES_USER: web-education
+      POSTGRES_DB: ong
+      POSTGRES_HOST_AUTH_METHOD: md5
+      POSTGRES_INITDB_ARGS: --auth-host=md5
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "$${POSTGRES_USER}", "-d", "$${POSTGRES_DB}"]
+    volumes:
+      - postgres:/var/lib/postgresql/data
+
+  redis:
+    image: redis:8.6.3
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+
+  traefik:
+    image: traefik:3.7.0
+    command:
+      - --api.healthcheck=true
+      - --providers.zookeeper=true
+      - --providers.zookeeper.endpoints=zookeeper:2181
+      - --providers.zookeeper.rootpath=entcore/traefik
+      - --entrypoints.web.address=:80
+    healthcheck:
+      test: ["CMD", "traefik", "healthcheck"]
+    ports:
+      - 80:80
+      - 443:443/tcp
+      - 443:443/udp
+
+  vertx-cron:
+    image: ghcr.io/mon-ent/curl-job:latest
+    environment:
+      BASIC_AUTH_USER: ${BASIC_AUTH_USER}
+      BASIC_AUTH_PASSWORD: ${BASIC_AUTH_PWD}
+      TZ: ${TZ:Europe/Paris}
+    volumes:
+      - ./conf/cron-tasks.yml:/etc/cron-tasks.yml:ro
+
+  zookeeper:
+    image: zookeeper:3.9.5
+    hostname: zookeeper
+    environment:
+      ZOO_4LW_COMMANDS_WHITELIST: ruok
+    healthcheck:
+      test: ["CMD", "bash", "-c", "echo ruok | nc localhost 2181 | grep imok"]
+
+volumes:
+  elasticsearch:
+  mongo:
+  neo4j:
+  postgres:

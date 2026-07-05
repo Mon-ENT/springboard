@@ -1,0 +1,16 @@
+{
+  "private": true,
+  "name": "themes",
+  "license": "GPL-3.0",
+  "packageManager": "pnpm@10.12.4",
+  "dependencies": {
+    "edifice-bootstrap": "^1.7.4",
+    "neoconnect": "npm:ode-csslib-openent-neoconnect@^3.4.10",
+    "ode-bootstrap": "^1.5.3",
+    "ode-bootstrap-one": "^1.4.10",
+    "ode-bootstrap-neo": "^1.4.10",
+    "oneconnect": "npm:ode-csslib-panda-oneconnect@^3.4.31",
+    "panda": "npm:ode-csslib-panda@^3.4.31",
+    "theme-open-ent": "npm:ode-csslib-openent@^3.4.10"
+  }
+}

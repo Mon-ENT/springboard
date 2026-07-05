@@ -1,0 +1,26 @@
+{
+  "name": "net.atos~mindmap",
+  "config": {
+    "main": "net.atos.entng.mindmap.Mindmap",
+    "probes": [
+      "org.entcore.common.http.health.Neo4jProbe",
+      "org.entcore.common.http.health.MongoProbe",
+      "org.entcore.common.http.health.RedisProbe"
+    ],
+    "port": 8666,
+    "csrf-token": true,
+    "use-explorer-ui": true,
+    "auto-redeploy": false,
+    "app-name": "Mindmap",
+    "app-address": "/mindmap",
+    "app-icon": "mindmap-large",
+    "app-type": "END_USER",
+    "host": "https://{{ host }}",
+    "ssl": true,
+    "userbook-host": "https://{{ host }}",
+    "integration-mode": "HTTP",
+    "app-registry.port": 8012,
+    "mode": "prod",
+    "entcore.port": 8009
+  }
+}

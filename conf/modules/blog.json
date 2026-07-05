@@ -1,0 +1,25 @@
+{
+  "name": "org.entcore~blog",
+  "config": {
+    "main": "org.entcore.blog.Blog",
+    "probes": [
+      "org.entcore.common.http.health.Neo4jProbe",
+      "org.entcore.common.http.health.MongoProbe",
+      "org.entcore.common.http.health.RedisProbe"
+    ],
+    "csrf-token": true,
+    "port": 8018,
+    "auto-redeploy": false,
+    "ssl": true,
+    "blog-search-word-min-size": 3,
+    "app-name": "Blog",
+    "app-address": "/blog",
+    "app-type": "END_USER",
+    "host": "https://{{ host }}",
+    "userbook-host": "https://{{ host }}",
+    "mode": "prod",
+    "use-explorer-folder-api": true,
+    "use-explorer-ui": true,
+    "searching-event": true
+  }
+}

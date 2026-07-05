@@ -1,0 +1,40 @@
+{ 
+  "name": "org.entcore~infra",
+  "waitDeploy": true,
+  "config" : {
+    "main": "org.entcore.infra.Starter",
+    "port": 8001,
+    "mode": "prod",
+    "probes": [
+      "org.entcore.common.http.health.Neo4jProbe",
+      "org.entcore.common.http.health.MongoProbe",
+      "org.entcore.common.http.health.RedisProbe"
+    ],
+    "app-address": "/infra",
+    "neo4jMetricsEnable": true,
+    "check-monitoring-events" : {
+      "session-min-delay": 1000,
+      "session-threshold": 1000,
+      "session-window-duration": 300000,
+      "period": 300000
+    },
+    "neo4jConfigOverride": {
+      "optimized-check-active": true
+    },
+    "auto-redeploy": false,
+    "path-prefix": "infra",
+    "ssl": true,
+    "antivirus": true,
+    "csrf-token": true,
+    "sql": true,
+    "hard-bounces-cron": "0 0 1 * * ? 2099",
+    "sharedConf": {
+      "smsProvider": "",
+      "ent-version": "",
+      "forced-mfa-profiles": "",
+      "findVisiblesTimeout": 60000,
+      "sharesPartitionSize": 50,
+      "sharesMaxCheckSize": 1000
+    }
+  }
+}

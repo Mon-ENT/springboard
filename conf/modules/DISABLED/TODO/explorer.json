@@ -1,0 +1,64 @@
+{
+  "name": "com.opendigitaleducation~explorer",
+  "config": {
+    "main" : "com.opendigitaleducation.explorer.Explorer",
+    "sql": true,
+    "delete-folder-definitely": true,
+    {% if explorerCleanFolderCron %}
+        "clean-folder-cron": "0 0 5 * * ? 2099",
+    {% else %}
+        "clean-folder-cron": "0 0 5 * * ? *",
+    {% endif %}
+    "port" : 8068,
+    "auto-redeploy": false,
+    "ssl": true,
+    "app-name" : "Explorer",
+    "app-address" : "/explorer",
+    "app-type" : "END_USER",
+    "host": "https://{{ host }}",
+    "userbook-host": "https://{{ host }}",
+    "mode": "prod",
+    "probes": [
+      "org.entcore.common.http.health.Neo4jProbe",
+      "org.entcore.common.http.health.MongoProbe",
+      "org.entcore.common.http.health.PostgresProbe",
+      "org.entcore.common.http.health.RedisProbe",
+      "org.entcore.common.http.health.OpenSearchProbe"
+    ],
+    "max-workertime-minutes":15,
+    "stream": "redis",
+    "create-index": {{ explorerCreateIndex | default('false') }},
+    "enable-job": {{ explorerEnableJob | default('true') }},
+    {% if explorerMessageTransformers is defined %}
+      "messageTransformers": {{ explorerMessageTransformers }},
+    {% endif %}
+    "metrics": {
+      "sla": [1000, 1500, 2000, 3000, 5000, 6000, 8000, 10000]
+    },
+    "elasticsearchConfig":{
+      {% if explorerEsUris is defined %}
+      "uris": {{ explorerEsUris }},
+      {% else %}
+      "uris": ["{{ explorerEsUrl }}"],
+      {% endif %}
+      "poolSize": {{ explorerEsPoolSize | default(10) }},
+      "keepAlive": {{ explorerEsKeepAlive | default('true') }},
+      "user": "{{ explorerEsUser | default('') }}",
+      "password": "{{ credentials_elasticsearch_ent }}"
+    },
+    "indexes": {{ explorerIndexes | default({}) }},
+    "index-prefix": "{{ explorerIndexPrefix }}",
+    "worker-job": {{ explorerWorkerJob | default('true') }},
+    "postgres-enable-bus": {{ explorerPostgresEnableBus | default('true') }},
+    "ingest": {
+      "consumer-block-ms": 0,
+      "max-attempt": 10,
+      "batch-size": {{ explorerBatchSize | default(10) }},
+      "max-delay-ms": 2000
+      {% if explorerMessageTransformers is defined %}
+      ,"messageTransformers": {{ explorerMessageTransformers }}
+      {% endif %}
+    },
+    "applications": ["blog", "exercizer", "mindmap", "collaborativewall", "scrapbook", "timelinegenerator", "wiki", "homeworks", "collaborativeeditor"]
+  }
+}

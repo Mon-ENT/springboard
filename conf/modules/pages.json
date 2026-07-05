@@ -1,0 +1,23 @@
+{
+  "name": "fr.wseduc~pages",
+  "config": {
+    "main": "fr.wseduc.pages.Pages",
+    "probes": [
+      "org.entcore.common.http.health.Neo4jProbe",
+      "org.entcore.common.http.health.MongoProbe",
+      "org.entcore.common.http.health.RedisProbe",
+      "fr.wseduc.webutils.metrics.EventBusProbe"
+    ],
+    "port": 8025,
+    "app-name": "Pages",
+    "app-address": "/pages",
+    "app-icon": "pages-large",
+    "app-type": "END_USER",
+    "host": "https://{{ host }}",
+    "ssl": true,
+    "auto-redeploy": false,
+    "userbook-host": "https://{{ host }}",
+    "integration-mode": "HTTP",
+    "mode": "prod"
+  }
+}

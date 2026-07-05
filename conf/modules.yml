@@ -1,0 +1,72 @@
+# Pour activer un module, il suffit simplement de renseigner sa version en face de son nom ci-dessous.
+#
+# Pour utiliser la dernière version d'un module, il suffit de renseigner "latest" en face de son nom ci-dessous
+# (conseillé uniquement dans un environnement de développement).
+
+# Pour désactiver un module, il suffit de renseigner "" en face de son nom ci-dessous.
+# Désactiver les modules ci-dessous est fortement déconseillé.
+
+admin: 6.15.5
+app-registry: 6.15.5
+archive: 6.15.5
+audience: 6.15.5
+auth: 6.15.5
+cas: 6.15.5
+communication: 6.15.5
+conversation: 6.15.5
+directory: 6.15.5
+feeder: 6.15.5
+infra: 6.15.5
+portal: 6.15.5
+session: 6.15.5
+timeline: 6.15.5
+
+mod-image-resizer: 3.3.0
+mod-json-schema-validator: 2.2.0
+mod-mongo-persistor: 4.2.0
+mod-pdf-generator: 2.2.0
+mod-postgresql: 2.2.0
+mod-zip: 3.3.0
+
+# ============================================================
+# VOUS POUVEZ, À PRÉSENT, DÉSACTIVER LES MODULES CI-DESSOUS !
+# Ils rajoutent uniquement des fonctionnalités facultatives.
+#
+# Par défaut, ils sont désactivés.
+# ============================================================
+
+actualites: ""
+blog: ""
+bookmark: ""
+calendar: ""
+collaborative-editor: ""
+collaborativewall: ""
+community: ""
+competences: ""
+exercizer: ""
+explorer: ""
+fake-sso: ""
+forum: ""
+geogebra: ""
+homeworks: ""
+jupyter-connector: ""
+magneto: ""
+massmailing: ""
+mindmap: ""
+moodle-connector: ""
+pages: ""
+poll: ""
+presences: ""
+rack: ""
+rbs: ""
+rss: ""
+scrap-book: ""
+scratch-connector: ""
+search-engine: ""
+share-big-files: ""
+stats: ""
+support: ""
+timelinegenerator: ""
+web-conference: ""
+website: ""
+wiki: ""

@@ -1,0 +1,21 @@
+{
+  "name": "org.entcore~communication",
+  "config": {
+    "main": "org.entcore.communication.Communication",
+    "auto-redeploy": false,
+    "ssl": true,
+    "app-type": "SYSTEM",
+    "app-address": "/communication",
+    "xp-com-rules": true,
+    "csrf-token": true,
+    "discoverVisibleExpectedProfile": [],
+    "mode": "prod",
+    "port": 8015,
+    "probes": [
+      "org.entcore.common.http.health.Neo4jProbe",
+      "org.entcore.common.http.health.RedisProbe"
+    ],
+    "initDefaultCommunicationRules": {},
+    "visibles-search-type": "light"
+  }
+}

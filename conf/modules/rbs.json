@@ -1,0 +1,26 @@
+{
+  "name": "net.atos~rbs",
+  "config": {
+    "main": "net.atos.entng.rbs.Rbs",
+    "probes": [
+      "org.entcore.common.http.health.Neo4jProbe",
+      "org.entcore.common.http.health.MongoProbe",
+      "org.entcore.common.http.health.RedisProbe",
+      "org.entcore.common.http.health.PostgresProbe"
+    ],
+    "port": 8026,
+    "csrf-token": true,
+    "sql": true,
+    "mongodb": true,
+    "app-name": "Réservation de ressources",
+    "app-address": "/rbs",
+    "app-icon": "rbs-large",
+    "app-type" : "END_USER",
+    "host": "https://{{ host }}",
+    "ssl": true,
+    "auto-redeploy": false,
+    "userbook-host": "https://{{ host }}",
+    "integration-mode": "HTTP",
+    "mode": "prod"
+  }
+}

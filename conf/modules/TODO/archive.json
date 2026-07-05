@@ -1,0 +1,69 @@
+{
+  "name": "org.entcore~archive",
+  "config": {
+    "main": "org.entcore.archive.Archive",
+    "port": 8004,
+    "csrf-token": true,
+    "mode": "prod",
+    "host": "https://{{ host }}",
+    "ssl": true,
+    "email": "{{ fromEmail }}",
+    "auto-redeploy": false,
+    "app-name": "Archive",
+    "app-address": "/archive",
+    "app-icon": "archive-large",
+    "app-type": "END_USER",
+    "probes": [
+      "org.entcore.common.http.health.Neo4jProbe",
+      "org.entcore.common.http.health.MongoProbe",
+      "org.entcore.common.http.health.RedisProbe"
+    ],
+    "export-path": "{{ archiveExportPath | default('/tmp') }}",
+    "import-path": "{{ archiveImportPath | default('/tmp') }}",
+    "archive-private-key": "{{ archivePrivateKey }}",
+    "force-encryption": false,
+    "enablePurgeByFileAge": true,
+    {% if inventory_hostname_short is defined and inventory_hostname_short == 'jobs' and archiveReprise is defined %}
+       "reprise": {{ archiveReprise }},
+    {% endif %}
+    "fileAnalyzer": {
+      "enabled": true,
+      "messaging": {
+        "type": "redis",
+        "stream": "xss-analyzer",
+        "tags": ["xss-analyzer", "archive"],
+        "metrics": {
+          "enabled": true
+        }
+      }
+    },
+    "publicConf": {
+      "apps": {
+        "conversation": "org.entcore.conversation.controllers.ConversationController|createDraft",
+        "community": "net.atos.entng.community.controllers.CommunityController|create",
+        "rack": "fr.wseduc.rack.controllers.RackController|postRack",
+        "blog": "org.entcore.blog.controllers.BlogController|create",
+        "wiki": "net.atos.entng.wiki.controllers.WikiController|createWiki",
+        "scrapbook": "fr.wseduc.scrapbook.controllers.ScrapbookController|createScrapbook",
+        "homeworks": "fr.wseduc.homeworks.controllers.HomeworksController|createHomework",
+        "forum": "net.atos.entng.forum.controllers.ForumController|createCategory",
+        "pages": "fr.wseduc.pages.controllers.PagesController|add",
+        "collaborativewall": "net.atos.entng.collaborativewall.controllers.CollaborativeWallController|create",
+        "timelinegenerator": "net.atos.entng.timelinegenerator.controllers.TimelineController|createTimeline",
+        "actualites": "net.atos.entng.actualites.controllers.ThreadController|createThread",
+        "exercizer": "fr.openent.exercizer.controllers.SubjectController|persist",
+        "calendar": "net.atos.entng.calendar.controllers.CalendarController|createCalendar",
+        "mindmap": "net.atos.entng.mindmap.controllers.MindmapController|create",
+        "formulaire": "fr.openent.formulaire.controllers.FormController|initCreationRight",
+        "collaborativeeditor": "net.atos.entng.collaborativeeditor.controllers.CollaborativeEditorController|create",
+        "workspace": "org.entcore.workspace.controllers.WorkspaceController|addDocument"
+      },
+      "minimum-import-version": {
+        "timelinegenerator": "1.7",
+        "homeworks": "1.12"
+      }
+    },
+    "purgeArchive": "0 0 2 * * ? *",
+    "periodicUserClear": 1800000
+  }
+}

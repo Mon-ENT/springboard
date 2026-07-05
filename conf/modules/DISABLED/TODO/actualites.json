@@ -1,0 +1,46 @@
+{
+  "name": "net.atos~actualites",
+  "config": {
+    "main": "net.atos.entng.actualites.Actualites",
+    "port": 8022,
+    "optimized-query": true,
+    "optimized-share-service": true,
+    "csrf-token": true,
+    "sql": true,
+    "mongodb": true,
+    "app-name": "Actualites",
+    "app-address": "/actualites",
+    "app-icon": "actualites-large",
+    "app-type": "END_USER",
+    "host": "https://{{ host }}",
+    "ssl": true,
+    "auto-redeploy": false,
+    "userbook-host": "https://{{ host }}",
+    "integration-mode": "HTTP",
+    "app-registry.port": 8012,
+    "mode": "prod",
+    "probes": [
+      "org.entcore.common.http.health.Neo4jProbe",
+      "org.entcore.common.http.health.MongoProbe",
+      "org.entcore.common.http.health.PostgresProbe",
+      "org.entcore.common.http.health.RedisProbe"
+    ],
+    {% if actuReadDefault is defined %}
+      "share": {
+        "overrideDefaultActions": ["info.read"]
+      },
+    {% endif %}
+    {% if actualitesNewsPublicationCron is defined and actualitesNewsPublicationCron != '' %}
+      "news-publication-cron": "{{ actualitesNewsPublicationCron|default('0 0 * * * ? *') }}",
+      "super-adml-cleanup-cron": "{{ actualitesSuperAdmlCleanupCron|default('0 0 1 * * ? *') }}",
+    {% endif %}
+    "entcore.port": 8009,
+    "publicConf": {
+      "screeb-app-id": "",
+	  "genai": {
+	    "falcMinLength": 200,
+	    "falcTimeoutMs": 30000
+	  }
+    }
+  }
+}
